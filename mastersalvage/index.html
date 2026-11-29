@@ -17,87 +17,69 @@
 
     <!-- Kotak Kartu Utama (Floating Card) -->
     <div class="max-w-md w-full bg-[#112240] rounded-2xl shadow-2xl overflow-hidden border border-gray-700">
-        
+
         <!-- Header: Video Evakuasi / Animasi Wajah -->
-     <div class="relative h-80 bg-black flex items-center justify-center">
-    <video id="profileVideo" autoplay loop muted playsinline preload="auto"
-           class="w-full h-full object-cover object-top">
-        <source src="./salvage-intro.mp4" type="video/mp4">
-    </video>
+        <div class="relative h-80 bg-black flex items-center justify-center overflow-hidden">
+            <video id="profileVideo" controls autoplay loop muted playsinline preload="auto"
+                   class="w-full h-full object-contain bg-black">
+                <source src="./salvage-intro.mp4" type="video/mp4">
+            </video>
 
-    <!-- Pesan cadangan jika browser gagal memutar MP4 -->
-    <p id="videoStatusMsg" class="hidden text-xs text-yellow-300 px-4 text-center">
-        Video tidak dapat diputar oleh browser ini.
-    </p>
+            <!-- Logo 3G Diving melayang di sudut -->
+            <div class="absolute top-4 right-4 bg-blue-700 p-2 rounded-lg shadow-lg z-10">
+                <span class="font-bold text-yellow-400 text-sm">3G DIVING</span>
+            </div>
 
-    <!-- Logo 3G Diving melayang di sudut -->
-    <div class="absolute top-4 right-4 bg-blue-700 p-2 rounded-lg shadow-lg z-10">
-        <span class="font-bold text-yellow-400 text-sm">3G DIVING</span>
-    </div>
+            <!-- Tombol Suara / Mute -->
+            <button id="soundToggleBtn" type="button" onclick="toggleSound()"
+                    class="absolute bottom-3 left-3 bg-black/80 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/30 hover:bg-black transition z-10">
+                🔇 Sound Off
+            </button>
+        </div>
 
-    <!-- Tombol Suara / Mute -->
-    <button id="soundToggleBtn" type="button" onclick="toggleSound()"
-            class="absolute bottom-3 right-3 bg-black/80 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/30 hover:bg-black transition z-10">
-        🔇 Sound Off
-    </button>
-</div>
-
-<script>
-    const profileVideo = document.getElementById("profileVideo");
-    const soundBtn = document.getElementById("soundToggleBtn");
-    const statusMsg = document.getElementById("videoStatusMsg");
-
-    profileVideo.addEventListener("error", () => {
-        profileVideo.classList.add("hidden");
-        statusMsg.classList.remove("hidden");
-    });
-
-    function toggleSound() {
-        const nextMuted = !profileVideo.muted;
-        profileVideo.muted = nextMuted;
-
-        if (!nextMuted) {
-            profileVideo.volume = 1.0;
-            soundBtn.textContent = "🔊 Sound On";
-            const playPromise = profileVideo.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(() => {
-                    soundBtn.textContent = "🔇 Tap Again for Sound";
-                });
-            }
-        } else {
-            soundBtn.textContent = "🔇 Sound Off";
-        }
-    }
-</script>
         <!-- Konten Profil -->
         <div class="p-8 text-center">
             <h1 class="text-3xl font-extrabold tracking-tight mb-1">Hudi Gunawan Pw.</h1>
-            <p class="text-yellow-400 font-semibold mb-2">BSc & Dipl. Marine Salvage</p>
-            <p class="text-gray-400 text-sm italic mb-6">"Expert Marine Salvage Solutions & Emergency Evacuation"</p>
+            <p class="text-yellow-400 font-semibold mb-2">BSc &amp; Dipl. Marine Salvage</p>
+            <p class="text-gray-400 text-sm italic mb-6">"Expert Marine Salvage Solutions &amp; Emergency Evacuation"</p>
 
             <!-- Susunan Tombol -->
             <div class="space-y-4">
                 <!-- Tombol Simpan Kontak -->
-               <a href="./Hudi_Gunawan.vcf" download="Hudi_Gunawan.vcf"
+                <a href="./Hudi_Gunawan.vcf" download="Hudi_Gunawan.vcf"
                    class="block w-full py-3 rounded-lg btn-primary font-bold shadow-lg hover:scale-105 transition transform">
                    💾 SIMPAN KONTAK
                 </a>
-                
+
                 <!-- Tombol WhatsApp -->
-                <a href="https://wa.me/6281290777965" target="_blank" 
+                <a href="https://wa.me/6281290777965" target="_blank"
                    class="block w-full py-3 rounded-lg btn-whatsapp font-bold shadow-lg hover:scale-105 transition transform">
                    💬 KONSULTASI EVAKUASI (24/7)
                 </a>
 
                 <!-- Tombol Video TikTok -->
-                <a href="https://www.tiktok.com/@bejotheceo/video/7703603808269503762?is_from_webapp=1&sender_device=pc&web_id=7650128820112508434" target="_blank" 
+                <a href="URL_TIKTOK_ANDA" target="_blank"
                    class="block w-full py-3 rounded-lg bg-transparent border border-gray-500 text-gray-300 font-bold hover:bg-gray-800 transition">
                    🚢 TONTON AKSI PENYELAMATAN
                 </a>
             </div>
         </div>
     </div>
+
+    <script>
+        function toggleSound() {
+            const video = document.getElementById("profileVideo");
+            const btn = document.getElementById("soundToggleBtn");
+            video.muted = !video.muted;
+            video.volume = 1.0;
+            if (!video.muted) {
+                video.play().catch(() => {});
+                btn.textContent = "🔊 Sound On";
+            } else {
+                btn.textContent = "🔇 Sound Off";
+            }
+        }
+    </script>
 
 </body>
 </html>
