@@ -20,15 +20,10 @@
 
         <!-- Header: Video Evakuasi / Animasi Wajah -->
         <div class="relative h-80 bg-black flex items-center justify-center overflow-hidden">
-            <video id="profileVideo" controls autoplay loop muted playsinline preload="auto"
-                   class="w-full h-full object-contain bg-black">
+            <video id="profileVideo" autoplay loop muted playsinline preload="metadata"
+                   class="w-full h-full object-cover">
                 <source src="./salvage-intro.mp4" type="video/mp4">
             </video>
-
-            <!-- Logo 3G Diving melayang di sudut -->
-            <div class="absolute top-4 right-4 bg-blue-700 p-2 rounded-lg shadow-lg z-10">
-                <span class="font-bold text-yellow-400 text-sm">3G DIVING</span>
-            </div>
 
             <!-- Tombol Suara / Mute -->
             <button id="soundToggleBtn" type="button" onclick="toggleSound()"
@@ -52,13 +47,13 @@
                 </a>
 
                 <!-- Tombol WhatsApp -->
-                <a href="https://wa.me/6281290777965" target="_blank"
+                <a href="https://wa.me/6281290777965" target="_blank" rel="noopener noreferrer"
                    class="block w-full py-3 rounded-lg btn-whatsapp font-bold shadow-lg hover:scale-105 transition transform">
                    💬 KONSULTASI EVAKUASI (24/7)
                 </a>
 
                 <!-- Tombol Video TikTok -->
-                <a href="https://www.tiktok.com/@bejotheceo/video/7703603808269503762?is_from_webapp=1&sender_device=pc" target="_blank"
+                <a href="https://www.tiktok.com/@bejotheceo/video/7713927270288723252?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer"
                    class="block w-full py-3 rounded-lg bg-transparent border border-gray-500 text-gray-300 font-bold hover:bg-gray-800 transition">
                    🚢 TONTON AKSI PENYELAMATAN
                 </a>
@@ -67,14 +62,21 @@
     </div>
 
     <script>
+        const video = document.getElementById("profileVideo");
+        const btn = document.getElementById("soundToggleBtn");
+
+        video.muted = true;
+        btn.textContent = "🔇 Sound Off";
+
         function toggleSound() {
-            const video = document.getElementById("profileVideo");
-            const btn = document.getElementById("soundToggleBtn");
             video.muted = !video.muted;
             video.volume = 1.0;
             if (!video.muted) {
-                video.play().catch(() => {});
                 btn.textContent = "🔊 Sound On";
+                video.play().catch(() => {
+                    video.muted = true;
+                    btn.textContent = "🔇 Sound Off";
+                });
             } else {
                 btn.textContent = "🔇 Sound Off";
             }
